@@ -63,12 +63,13 @@
           readonly
           placeholder="Your decrypted message appears here."
         ></textarea>
-		<p class="lab-footnote">
-		  Encryption first shifts each English letter forward by one place using a
-		  Caesar cipher, then optionally applies XOR using a repeating text key.
-		  Decryption reverses these operations. Spaces and punctuation are preserved
-		  by the Caesar cipher, but XOR may produce unusual or non-printable characters.
-		</p>
+        <p class="lab-footnote">
+          Encryption first shifts each English letter forward by one place using
+          a Caesar cipher, then optionally applies XOR using a repeating text
+          key. Decryption reverses these operations. Spaces and punctuation are
+          preserved by the Caesar cipher, but XOR may produce unusual or
+          non-printable characters.
+        </p>
         <script>
           function shiftLetters(text, shift) {
             return Array.from(text, (character) => {
@@ -83,9 +84,7 @@
                 ? character
                 : String.fromCharCode(((code - base + shift + 26) % 26) + base);
             }).join("");
-          }const bytes = new TextEncoder().encode(str);
-			const hex = bytes.toHex();
-
+          }
 
           document.getElementById("encrypt").addEventListener("click", () => {
             document.getElementById("myArea02").value = shiftLetters(
@@ -95,10 +94,14 @@
             document.getElementById("myArea03").value = "";
 
             let mySeed = document.getElementById("mySeedArea").value;
+
             if (mySeed) {
+              const bytes = new TextEncoder().encode(mySeed);
+              const hex = bytes.toHex();
+
               document.getElementById("myArea02").value = xorConvert(
                 document.getElementById("myArea02").value,
-                mySeed,
+                hex,
               );
             }
           });
@@ -106,9 +109,12 @@
           document.getElementById("decrypt").addEventListener("click", () => {
             let mySeed = document.getElementById("mySeedArea").value;
             if (mySeed) {
+              const bytes = new TextEncoder().encode(mySeed);
+              const hex = bytes.toHex();
+
               document.getElementById("myArea03").value = xorDecrypt(
                 document.getElementById("myArea02").value,
-                mySeed,
+                hex,
               );
 
               document.getElementById("myArea03").value = shiftLetters(
