@@ -4,34 +4,26 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
     <title>Mandelbrot Explorer</title>
     <style>
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
+      * { box-sizing: border-box; }
+      html, body {
         width: 100%;
         height: 100%;
         margin: 0;
         overflow: hidden;
-        background: #000;
+        background: #fff;
       }
       body {
-        font:
-          14px/1.5 system-ui,
-          sans-serif;
-        color: #faf9f5;
+        color: #161616;
+        font: 16px/1.5 "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+        letter-spacing: .16px;
       }
-      canvas {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-      }
-      #myPreviewCanvas {
-        pointer-events: none;
-      }
+      canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+      #myPreviewCanvas { pointer-events: none; }
       .myControls {
         position: fixed;
         top: 16px;
@@ -41,74 +33,44 @@
         gap: 8px;
         max-width: calc(100vw - 32px);
       }
-      button,
-      a {
-        font: inherit;
-      }
+      button, a { font: inherit; }
       .myControl {
-        border: 1px solid #625b53;
-        border-radius: 8px;
-        background: #181715;
-        color: #faf9f5;
-        padding: 10px 14px;
+        min-height: 48px;
+        padding: 12px 16px;
+        border: 1px solid #e0e0e0;
+        border-radius: 0;
+        background: #f4f4f4;
+        color: #161616;
         text-decoration: none;
         cursor: pointer;
       }
-      .myControl:focus-visible {
-        outline: 3px solid #cc785c;
-        outline-offset: 2px;
-      }
-      #myHint {
-        background: #cc785c;
-        color: #fff;
-        border-color: #cc785c;
-      }
+      .myControl:focus-visible { outline: 2px solid #0f62fe; outline-offset: 0; }
+      #myHint { border-color: #0f62fe; background: #0f62fe; color: #fff; }
       #myStatus {
         position: fixed;
         left: 16px;
         bottom: 16px;
-        padding: 8px 12px;
-        border-radius: 8px;
-        background: #181715e8;
-        color: #faf9f5;
+        padding: 12px 16px;
+        border: 1px solid #e0e0e0;
+        background: #f4f4f4;
+        color: #161616;
         pointer-events: none;
       }
       dialog {
         width: min(440px, calc(100% - 32px));
-        border: 0;
-        border-radius: 12px;
+        border: 1px solid #e0e0e0;
+        border-radius: 0;
         padding: 28px;
-        background: #faf9f5;
-        color: #141413;
+        background: #fff;
+        color: #161616;
       }
-      dialog::backdrop {
-        background: #000b;
-      }
-      dialog h1 {
-        font:
-          400 32px/1.1 Georgia,
-          serif;
-        letter-spacing: -0.5px;
-        margin: 0 0 16px;
-      }
-      dialog p {
-        color: #3d3d3a;
-      }
-      dialog .myControl {
-        background: #cc785c;
-        border-color: #cc785c;
-        color: #fff;
-      }
+      dialog::backdrop { background: #16161680; }
+      dialog h1 { margin: 0 0 16px; font: 400 32px/1.25 "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; }
+      dialog p { color: #525252; }
+      dialog .myControl { border-color: #0f62fe; background: #0f62fe; color: #fff; }
       @media (max-width: 480px) {
-        .myControls {
-          top: 12px;
-          left: 12px;
-        }
-        #myStatus {
-          left: 12px;
-          bottom: 12px;
-          font-size: 12px;
-        }
+        .myControls { top: 12px; left: 12px; }
+        #myStatus { left: 12px; bottom: 12px; font-size: 14px; }
       }
     </style>
   </head>
@@ -127,7 +89,7 @@
         How to explore
       </button>
       <button id="myReset" class="myControl" type="button">Reset view</button>
-      <a class="myControl" href="t1a15-mandelbrot-prompt-fred.html"
+      <a class="myControl" href="t1a15-mandelbrot-prompt-aarav.html"
         >← Assignment</a
       >
     </div>
@@ -183,7 +145,7 @@
         const myBoxWidth = myPreviewCanvas.width * myPreviewScale;
         const myBoxHeight = myPreviewCanvas.height * myPreviewScale;
         myPreviewContext.save();
-        myPreviewContext.strokeStyle = "#fff";
+        myPreviewContext.strokeStyle = "#161616";
         myPreviewContext.lineWidth = 1.5;
         myPreviewContext.setLineDash([8, 6]);
         myPreviewContext.strokeRect(
@@ -197,46 +159,17 @@
 
       function myColorPixel(myValue, myTime, myOffset) {
         if (myValue < 0) {
-          myImageData.data[myOffset] = 0;
-          myImageData.data[myOffset + 1] = 0;
-          myImageData.data[myOffset + 2] = 0;
+          myImageData.data[myOffset] = 255;
+          myImageData.data[myOffset + 1] = 255;
+          myImageData.data[myOffset + 2] = 255;
           myImageData.data[myOffset + 3] = 255;
           return;
         }
-        const myHue = (0.58 + myValue * 0.025 + myTime * 0.000035) % 1;
-        const mySector = myHue * 6;
-        const myIndex = Math.floor(mySector);
-        const myFraction = mySector - myIndex;
-        const myLow = 0.14;
-        const myFalling = 1 - 0.86 * myFraction;
-        const myRising = myLow + 0.86 * myFraction;
-        const myRed =
-          myIndex === 0 || myIndex === 5
-            ? 1
-            : myIndex === 1
-              ? myFalling
-              : myIndex === 4
-                ? myRising
-                : myLow;
-        const myGreen =
-          myIndex === 1 || myIndex === 2
-            ? 1
-            : myIndex === 0
-              ? myRising
-              : myIndex === 3
-                ? myFalling
-                : myLow;
-        const myBlue =
-          myIndex === 3 || myIndex === 4
-            ? 1
-            : myIndex === 2
-              ? myRising
-              : myIndex === 5
-                ? myFalling
-                : myLow;
-        myImageData.data[myOffset] = myRed * 255;
-        myImageData.data[myOffset + 1] = myGreen * 255;
-        myImageData.data[myOffset + 2] = myBlue * 255;
+        const myShade =
+          0.22 + 0.78 * (0.5 + 0.5 * Math.sin(myValue * 0.035 + myTime * 0.00035));
+        myImageData.data[myOffset] = 15 * myShade;
+        myImageData.data[myOffset + 1] = 98 * myShade;
+        myImageData.data[myOffset + 2] = 254 * myShade;
         myImageData.data[myOffset + 3] = 255;
       }
 

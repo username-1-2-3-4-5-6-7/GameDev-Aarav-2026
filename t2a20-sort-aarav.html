@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="assets/spark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="stylesheet.css" />
+    <title>Sort — GameDev by Aarav</title>
+  </head>
+  <body>
+    <header class="exercise-header"><a class="brand" href="index.html"><img class="brand-mark" src="assets/spark.svg" alt="" /> GameDev <span class="brand-by">/ Aarav</span></a><a class="exercise-home" href="index.html#assignments">← All assignments</a></header>
+    <main class="exercise-main">
+      <div class="exercise-intro"><p class="eyebrow">ASSIGNMENT 20 / JAVASCRIPT</p><h1>Sort</h1><p>Generate values, view the list, and experiment with sorting.</p></div>
+      <section class="exercise-content" aria-label="Sort exercise">
+        <div class="lab-actions">
+          <button id="setRandom" type="button">Set random</button>
+          <button id="showCurrent" type="button">Show current</button>
+          <button id="sortCurrent" type="button">Sort current</button>
+        </div>
+        <div id="myDiv01" class="lab-output" aria-live="polite">Generate a list to get started.</div>
+        <div class="lab-output" aria-label="Previous lists">
+          <p class="sample-label">PREVIOUS LISTS · NEWEST FIRST</p>
+          <ol id="previousLists"><li>No previous lists yet.</li></ol>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-inner"><a class="footer-brand" href="index.html"><img class="brand-mark" src="assets/spark.svg" alt="" /> GameDev / Aarav</a><p>Made while learning, in 2026.</p></div></footer>
+    <script>
+      const listLength = 3;
+      let myCards = [];
+      const previousLists = [];
+      const currentOutput = document.getElementById("myDiv01");
+      const historyOutput = document.getElementById("previousLists");
+
+      function renderCurrent() {
+        currentOutput.textContent = myCards.length
+          ? `Current list: ${myCards.join(", ")}`
+          : "Generate a list to get started.";
+      }
+
+      function rememberCurrent() {
+        if (!myCards.length) return;
+        previousLists.unshift([...myCards]);
+        historyOutput.replaceChildren(
+          ...previousLists.map((list, index) => {
+            const item = document.createElement("li");
+            item.textContent = `List ${previousLists.length - index}: ${list.join(", ")}`;
+            return item;
+          })
+        );
+      }
+
+      document.getElementById("setRandom").addEventListener("click", () => {
+        rememberCurrent();
+        myCards = Array.from({ length: listLength }, () => Math.floor(Math.random() * 10));
+        renderCurrent();
+      });
+
+      document.getElementById("showCurrent").addEventListener("click", renderCurrent);
+
+      document.getElementById("sortCurrent").addEventListener("click", () => {
+        if (!myCards.length) return;
+        rememberCurrent();
+        myCards.sort((a, b) => a - b);
+        renderCurrent();
+      });
+    </script>
+  </body>
+</html>

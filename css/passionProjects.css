@@ -1,4 +1,4 @@
-﻿/* Passion projects use the site's cream, coral, and dark surfaces. */
+﻿/* Passion-project layouts follow the shared Carbon surface system. */
 .passion-main { max-width: 1040px; }
 .passion-intro { max-width: 760px; }
 .passion-intro > p:last-child { font-size: 18px; line-height: 1.55; }
@@ -57,3 +57,15 @@ body:not(.home) .game-dpad button { border-radius: 8px; }
 .game-impact { animation: game-impact 180ms ease-out; }
 @keyframes game-impact { 25% { transform: translateX(-3px); } 55% { transform: translateX(3px); } 85% { transform: translateX(-1px); } }
 @media (prefers-reduced-motion: reduce) { .game-impact { animation: none; } }
+.passion-main { max-width: 1584px; }
+.passion-project, .passion-next, .game-stage, .game-display, .passion-badge, .passion-pet, .passion-die, .passion-canvas, .passion-cell, .passion-memory-card, .game-dpad { border-radius: 0; box-shadow: none; }
+.passion-project, .passion-next { border: 1px solid var(--surface-2); background: var(--canvas); color: var(--ink); }
+.passion-project .passion-content { color: var(--ink); }
+.passion-project .game-stage, .passion-project .game-display { background: var(--surface-1); color: var(--ink); }
+.passion-project .passion-badge, .passion-project .passion-pet, .passion-project .passion-die { background: var(--surface-1); color: var(--ink); font-family: var(--sans); }
+.passion-project .passion-canvas { border: 1px solid var(--surface-2); }
+.passion-project .game-stage-head { border: 0; background: transparent; color: var(--muted); font-size: 14px; font-weight: 400; letter-spacing: .16px; }
+.passion-project .game-dpad { background: var(--surface-1); }
+.passion-project .game-hint { color: var(--muted); font-size: 14px; letter-spacing: .16px; }
+body:not(.home) .passion-canvas, body:not(.home) .game-stage .passion-canvas { border-radius: 0; }
+body:not(.home) .game-dpad button { border-radius: 0; }

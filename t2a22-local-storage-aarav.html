@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="assets/spark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="stylesheet.css" />
+    <title>Local storage — GameDev by Aarav</title>
+  </head>
+  <body onload="{
+    const myStorage = localStorage.getItem('myStoredText')
+    if (myStorage !== null) document.getElementById('myText1').value = myStorage
+  }">
+    <header class="exercise-header"><a class="brand" href="index.html"><img class="brand-mark" src="assets/spark.svg" alt="" /> GameDev <span class="brand-by">/ Aarav</span></a><a class="exercise-home" href="index.html#assignments">← All assignments</a></header>
+    <main class="exercise-main">
+      <div class="exercise-intro"><p class="eyebrow">ASSIGNMENT 22 / JAVASCRIPT</p><h1>Local storage</h1><p>Save a note in this browser and retrieve it later.</p></div>
+      <section class="exercise-content" aria-label="Local storage exercise">
+        <label class="lab-label" for="myText1">Your note</label>
+        <input id="myText1" type="text" value="" placeholder="Write here to store" />
+        <div class="lab-actions">
+          <input type="button" value="Store text" onclick="{
+            localStorage.setItem('myStoredText', document.getElementById('myText1').value)
+            alert(document.getElementById('myText1').value + ' \\nHas been stored')
+            document.getElementById('myText1').value = ''
+          }" />
+          <input type="button" value="Retrieve text" onclick="{
+            document.getElementById('myText1').value = localStorage.getItem('myStoredText') || ''
+          }" />
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-inner"><a class="footer-brand" href="index.html"><img class="brand-mark" src="assets/spark.svg" alt="" /> GameDev / Aarav</a><p>Made while learning, in 2026.</p></div></footer>
+  </body>
+</html>
