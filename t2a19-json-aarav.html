@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="assets/spark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="stylesheet.css" />
+    <title>JSON — GameDev by Aarav</title>
+  </head>
+  <body>
+    <header class="exercise-header"><a class="brand" href="index.html"><img class="brand-mark" src="assets/spark.svg" alt="" /> GameDev <span class="brand-by">/ Aarav</span></a><a class="exercise-home" href="index.html#assignments">← All assignments</a></header>
+    <main class="exercise-main">
+      <div class="exercise-intro"><p class="eyebrow">ASSIGNMENT 19 / JAVASCRIPT</p><h1>JSON</h1><p>Fetch and explore structured data from the web.</p></div>
+      <section class="exercise-content" aria-label="JSON exercise">
+        <h2 class="table-title">Random animals.</h2>
+        <p class="table-description">Pick a fox or dog and see the API response and image.</p>
+        <div class="lab-actions">
+          <button id="randomFox" type="button">Random fox</button>
+          <button id="randomDog" type="button">Random dog</button>
+        </div>
+        <div id="myDiv1" class="lab-output" aria-live="polite">Choose an animal to load an example.</div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-inner"><a class="footer-brand" href="index.html"><img class="brand-mark" src="assets/spark.svg" alt="" /> GameDev / Aarav</a><p>Made while learning, in 2026.</p></div></footer>
+    <script>
+      const output = document.getElementById("myDiv1");
+
+      async function fetchData(url, imageUrlFrom) {
+        output.textContent = "Finding a furry surprise…";
+        try {
+          const response = await fetch(url);
+          if (!response.ok) throw new Error(`Request failed (${response.status})`);
+          const data = await response.json();
+          const imageUrl = imageUrlFrom(data);
+          if (typeof imageUrl !== "string") throw new Error("The API did not return an image.");
+
+          const details = document.createElement("pre");
+          details.textContent = JSON.stringify(data, null, 2);
+          const image = document.createElement("img");
+          image.src = imageUrl;
+          image.alt = "Random animal";
+          output.replaceChildren(details, image);
+        } catch (error) {
+          output.textContent = `Could not load an animal right now. ${error.message}`;
+        }
+      }
+
+      document.getElementById("randomFox").addEventListener("click", () => {
+        fetchData("https://randomfox.ca/floof/", data => data.image);
+      });
+      document.getElementById("randomDog").addEventListener("click", () => {
+        fetchData("https://dog.ceo/api/breeds/image/random", data => data.message);
+      });
+    </script>
+  </body>
+</html>

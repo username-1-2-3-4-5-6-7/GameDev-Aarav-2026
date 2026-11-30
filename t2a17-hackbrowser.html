@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/spark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stylesheet.css">
+  <title>Browser Hack — GameDev by Aarav</title>
+  <style>
+    #move1 { display: block; width: min(400px, 100%); height: auto; margin: 16px 0; border-radius: 0; }
+    .controls { max-width: 850px; }
+    .controls textarea { width: 100%; }
+    .status { min-height: 1.3em; }
+    #results { min-height: 320px; }
+    .html-element-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0; padding: 16px; border: 1px solid var(--surface-2); background: var(--surface-1); }
+    .html-element-examples .examples-label { grid-column: 1 / -1; margin: 0; }
+    .html-element-examples table { grid-column: 1 / -1; width: 100%; }
+    .html-element-examples ul { margin: 0; padding-left: 24px; }
+    .html-element-examples b { align-self: center; }
+    .html-element-examples button { justify-self: start; }
+    @media (max-width: 600px) { .html-element-examples { grid-template-columns: 1fr; } }
+    .exercise-intro .eyebrow-acronym { text-transform: uppercase; }
+  </style>
+</head>
+  <body>
+    <header class="exercise-header"><a class="brand" href="index.html"><img class="brand-mark" src="assets/spark.svg" alt=""> GameDev <span class="brand-by">/ Aarav</span></a><a class="exercise-home" href="index.html#assignments">← All assignments</a></header>
+    <main class="exercise-main">
+      <div class="exercise-intro"><p class="eyebrow">ASSIGNMENT 17 / <span class="eyebrow-acronym">JAVASCRIPT</span></p><h1>Browser Hack</h1><p>Explore browser objects and inspect their available properties.</p></div>
+      <section class="exercise-content" aria-label="Browser object explorer">
+        <p>Use buttons 1–14 to inspect browser objects and controls. Buttons 15–19 inspect the named examples below; button 20 inspects the image.</p>
+        <img id="move1" alt="Whale swimming underwater" src="assets/myWhale.jpg">
+        <form name="myForm2" id="myForm2">
+          <label class="lab-label" for="myText2">Example form field</label>
+          <textarea name="myTextarea" rows="2">wow</textarea>
+          <input type="text" name="myText1" id="myText2" size="50" value="" aria-label="Example text field">
+        </form>
+        <div class="html-element-examples" aria-label="HTML elements to inspect">
+          <p class="sample-label examples-label">Named HTML examples</p>
+          <a id="myLink" name="myLink" href="https://example.com">Visit Example Domain</a>
+          <table id="myTable" name="myTable">
+            <caption>Sample table</caption>
+            <thead><tr><th>Item</th><th>Value</th></tr></thead>
+            <tbody><tr><td>Score</td><td>42</td></tr></tbody>
+          </table>
+          <ul id="myList" name="myList">
+            <li>First list item</li>
+            <li>Second list item</li>
+          </ul>
+          <b id="myBold" name="myBold">This text is bold.</b>
+          <button type="button" id="myButton" name="myButton">Named example button</button>
+        </div>
+        <h2 class="table-title">Choose an object.</h2>
+        <p class="table-description">Click a button to see properties and methods. Refresh to reset.</p>
+        <div class="controls">
+          <form name="myForm" id="myForm">
+            <label class="lab-label" for="objectName">Selected object</label>
+            <input type="text" name="myText1" id="objectName" size="50" readonly aria-label="Selected object">
+            <div id="buttons" class="lab-actions">
+              <button type="button" data-path="window">1 window</button>
+              <button type="button" data-path="document">2 document</button>
+              <button type="button" data-path="document.forms.myForm2">3 document.myForm2</button>
+              <button type="button" data-path="document.forms.myForm2.elements.myTextarea">4 document.myForm2.myTextarea</button>
+              <button type="button" data-path="window.location">5 window.location</button>
+              <button type="button" data-path="window.parent">6 window.parent</button>
+              <button type="button" data-path="window.chrome">7 window.chrome</button>
+              <button type="button" data-path="document.getElementById('move1').style">8 move1.style</button>
+              <button type="button" data-path="document.documentElement.style">9 style</button>
+              <button type="button" data-path="document.getElementById('move1')">10 move1</button>
+              <button type="button" data-path="window.localStorage">11 window.localStorage</button>
+              <button type="button" data-path="document.getElementById('move1').style">12 move1.style</button>
+              <button type="button" data-path="document.forms.myForm2.elements.myText1">13 document.myForm2.myText1</button>
+              <button type="button" data-path="document.getElementById('myText2')">14 document.getElementById('myText2')</button>
+              <button type="button" data-path="document.getElementById('myLink')">15 example link</button>
+              <button type="button" data-path="document.getElementById('myTable')">16 table</button>
+              <button type="button" data-path="document.getElementById('myList')">17 list</button>
+              <button type="button" data-path="document.getElementById('myBold')">18 bold text</button>
+              <button type="button" data-path="document.getElementById('myButton')">19 example button</button>
+              <button type="button" data-path="document.getElementById('move1')">20 image</button>
+            </div>
+            <p>Buttons 15–20 use fixed, safe paths to the examples above.</p>
+            <p class="status" id="status" role="status"></p>
+            <textarea name="myTextarea" id="results" rows="20" cols="70" wrap="soft" aria-label="Object properties"></textarea>
+          </form>
+        </div>
+        <p>Use Back to return to the previous page.</p>
+        <button type="button" onclick="window.history.back()">Back</button>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-inner"><a class="footer-brand" href="index.html"><img class="brand-mark" src="assets/spark.svg" alt=""> GameDev / Aarav</a><p>Made while learning, in 2026.</p></div></footer>
+
+  <script>
+    'use strict';
+    const output = document.getElementById('results');
+    const objectName = document.getElementById('objectName');
+    const status = document.getElementById('status');
+
+
+    function stringify(value) {
+      try { return String(value); }
+      catch (error) { return `[unavailable: ${error.message}]`; }
+    }
+
+    function myObjectData(object, label) {
+      objectName.value = label;
+      output.value = '';
+      if (object === undefined || object === null) {
+        status.textContent = 'Object does not exist in this browser.';
+        return;
+      }
+      status.textContent = 'Inspecting...';
+      const entries = [];
+      try {
+        // Include enumerable inherited properties, matching the original for...in behavior.
+        for (const property in Object(object)) {
+          try { entries.push(`${label}.${property}=${stringify(object[property])}`); }
+          catch (error) { entries.push(`${label}.${property}=[unavailable: ${error.message}]`); }
+        }
+        if (object instanceof Element) {
+          entries.push(`${label}.id=${stringify(object.id)}`);
+          entries.push(`${label}.name=${stringify(object.getAttribute('name'))}`);
+        }
+        entries.sort((a, b) => a.localeCompare(b));
+        output.value = entries.join('\n');
+        status.textContent = `Loaded and sorted ${entries.length} properties.`;
+      } catch (error) {
+        status.textContent = `Inspection failed: ${error.message}`;
+      }
+    }
+
+    const predefined = {
+      'window': () => window,
+      'document': () => document,
+      'document.forms.myForm2': () => document.forms.namedItem('myForm2'),
+      'document.forms.myForm2.elements.myTextarea': () => document.forms.namedItem('myForm2').elements.namedItem('myTextarea'),
+      'window.location': () => window.location,
+      'window.parent': () => window.parent,
+      'window.chrome': () => window.chrome,
+      "document.getElementById('move1').style": () => document.getElementById('move1').style,
+      'document.documentElement.style': () => document.documentElement.style,
+      "document.getElementById('move1')": () => document.getElementById('move1'),
+      'window.localStorage': () => window.localStorage,
+      'document.forms.myForm2.elements.myText1': () => document.forms.namedItem('myForm2').elements.namedItem('myText1'),
+      "document.getElementById('myText2')": () => document.getElementById('myText2'),
+      "document.getElementById('myLink')": () => document.getElementById('myLink'),
+      "document.getElementById('myTable')": () => document.getElementById('myTable'),
+      "document.getElementById('myList')": () => document.getElementById('myList'),
+      "document.getElementById('myBold')": () => document.getElementById('myBold'),
+      "document.getElementById('myButton')": () => document.getElementById('myButton')
+    };
+    document.getElementById('buttons').addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const expression = button.dataset.path;
+      const getter = predefined[expression];
+      try {
+        if (!getter) throw new Error('This button has no configured object path.');
+        myObjectData(getter(), expression);
+      } catch (error) {
+        objectName.value = expression;
+        output.value = '';
+        status.textContent = `Error: ${error.message}`;
+      }
+    });
+  </script>
+</body>
+</html>

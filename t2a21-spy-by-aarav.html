@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="assets/spark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="stylesheet.css" />
+    <title>Spy — GameDev by Aarav</title>
+    <script>
+      function xorConvert(text, key) {
+        var kL = key.length;
+
+        return Array.prototype.slice
+          .call(text)
+          .map(function (c, index) {
+            return String.fromCharCode(
+              c.charCodeAt(0) ^ key[index % kL].charCodeAt(0),
+            );
+          })
+          .join("");
+      }
+
+      // XOR is an inverse of itself.
+      function xorDecrypt(text, key) {
+        return xorConvert(text, key);
+      }
+    </script>
+  </head>
+  <body>
+    <header class="exercise-header">
+      <a class="brand" href="index.html"
+        ><img class="brand-mark" src="assets/spark.svg" alt="" /> GameDev
+        <span class="brand-by">/ Aarav</span></a
+      ><a class="exercise-home" href="index.html#assignments"
+        >← All assignments</a
+      >
+    </header>
+    <main class="exercise-main">
+      <div class="exercise-intro">
+        <p class="eyebrow">ASSIGNMENT 21 / JAVASCRIPT</p>
+        <h1>Spy</h1>
+        <p>Try a simple letter substitution with a short message.</p>
+      </div>
+      <section class="exercise-content" aria-label="Spy exercise">
+        <label class="lab-label" for="mySeedArea">XOR key</label>
+        <textarea id="mySeedArea" rows="1"></textarea>
+        <label class="lab-label" for="myArea01">Message to encrypt</label>
+        <textarea id="myArea01" rows="4">Hello, World!</textarea>
+        <div class="lab-actions">
+          <button id="encrypt" type="button">Encrypt</button>
+          <button id="decrypt" type="button">Decrypt</button>
+        </div>
+        <label class="lab-label" for="myArea02">Encrypted text</label>
+        <textarea
+          id="myArea02"
+          rows="4"
+          placeholder="Your encrypted message appears here."
+        ></textarea>
+        <label class="lab-label" for="myArea03">Decrypted result</label>
+        <textarea
+          id="myArea03"
+          rows="4"
+          readonly
+          placeholder="Your decrypted message appears here."
+        ></textarea>
+		<p class="lab-footnote">
+		  Encryption first shifts each English letter forward by one place using a
+		  Caesar cipher, then optionally applies XOR using a repeating text key.
+		  Decryption reverses these operations. Spaces and punctuation are preserved
+		  by the Caesar cipher, but XOR may produce unusual or non-printable characters.
+		</p>
+        <script>
+          function shiftLetters(text, shift) {
+            return Array.from(text, (character) => {
+              const code = character.charCodeAt(0);
+              const base =
+                code >= 65 && code <= 90
+                  ? 65
+                  : code >= 97 && code <= 122
+                    ? 97
+                    : null;
+              return base === null
+                ? character
+                : String.fromCharCode(((code - base + shift + 26) % 26) + base);
+            }).join("");
+          }const bytes = new TextEncoder().encode(str);
+			const hex = bytes.toHex();
+
+
+          document.getElementById("encrypt").addEventListener("click", () => {
+            document.getElementById("myArea02").value = shiftLetters(
+              document.getElementById("myArea01").value,
+              1,
+            );
+            document.getElementById("myArea03").value = "";
+
+            let mySeed = document.getElementById("mySeedArea").value;
+            if (mySeed) {
+              document.getElementById("myArea02").value = xorConvert(
+                document.getElementById("myArea02").value,
+                mySeed,
+              );
+            }
+          });
+
+          document.getElementById("decrypt").addEventListener("click", () => {
+            let mySeed = document.getElementById("mySeedArea").value;
+            if (mySeed) {
+              document.getElementById("myArea03").value = xorDecrypt(
+                document.getElementById("myArea02").value,
+                mySeed,
+              );
+
+              document.getElementById("myArea03").value = shiftLetters(
+                document.getElementById("myArea03").value,
+                -1,
+              );
+              return;
+            }
+
+            document.getElementById("myArea03").value = shiftLetters(
+              document.getElementById("myArea02").value,
+              -1,
+            );
+          });
+        </script>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="footer-brand" href="index.html"
+          ><img class="brand-mark" src="assets/spark.svg" alt="" /> GameDev /
+          Aarav</a
+        >
+        <p>Made while learning, in 2026.</p>
+      </div>
+    </footer>
+  </body>
+</html>
