@@ -48,20 +48,20 @@ function myShowPerson() {
             <p class="lab-kicker">02 / CHANGE A PROPERTY</p>
             <h2 id="object-editor-title">Customize a player</h2>
             <p>Change the player's name, then use the object method to collect a point. The object keeps its updated values until you reset it.</p>
-            <label class="lab-label" for="myPlayerName">Player name</label>
+            <label class="lab-label" for="myMarioName">Player name</label>
             <div class="lab-input-row">
-              <input id="myPlayerName" type="text" value="Aarav" maxlength="40" />
+              <input id="myMarioName" type="text" value="Aarav" maxlength="40" />
               <button type="button" onclick="myRenamePlayer()">Update name</button>
             </div>
             <div class="lab-actions">
               <button type="button" onclick="myCollectPoint()">Collect a point</button>
               <button type="button" onclick="myResetPlayer()">Reset player</button>
             </div>
-            <div class="lab-output"><span class="sample-label">PLAYER OBJECT</span><div id="myPlayerOutput" aria-live="polite">Aarav has 0 points.</div></div>
+            <div class="lab-output"><span class="sample-label">PLAYER OBJECT</span><div id="myMarioOutput" aria-live="polite">Aarav has 0 points.</div></div>
           </section>
           <aside class="lab-code" aria-label="Object manipulation example">
             <div class="lab-code-head"><span>OBJECT METHODS</span><img class="lab-code-mark" src="assets/spark.svg" alt="" aria-hidden="true" /></div>
-            <pre><code>const myPlayer = {
+            <pre><code>const myMario = {
   name: "Aarav",
   points: 0,
   collectPoint() {
@@ -69,8 +69,8 @@ function myShowPerson() {
   }
 };
 
-myPlayer.name = "Aarav";
-myPlayer.collectPoint();</code></pre>
+myMario.name = "Aarav";
+myMario.collectPoint();</code></pre>
           </aside>
         </div>
 <div class="lab-grid creative-lab niche-lab">
@@ -107,7 +107,7 @@ function myShowPerson() {
   document.getElementById("myDiv01").textContent = myPerson.firstName + " " + myPerson.lastName + " is " + myPerson.age + " years old and has " + myPerson.eyeColor + " eyes.";
 }
 
-const myPlayer = {
+const myMario = {
   name: "Aarav",
   points: 0,
   collectPoint() {
@@ -116,30 +116,30 @@ const myPlayer = {
 };
 
 function myRenderPlayer() {
-  const myPointLabel = myPlayer.points === 1 ? "point" : "points";
-  document.getElementById("myPlayerOutput").textContent =
-    myPlayer.name + " has " + myPlayer.points + " " + myPointLabel + ".";
+  const myPointLabel = myMario.points === 1 ? "point" : "points";
+  document.getElementById("myMarioOutput").textContent =
+    myMario.name + " has " + myMario.points + " " + myPointLabel + ".";
 }
 
 function myRenamePlayer() {
-  const myName = document.getElementById("myPlayerName").value.trim();
+  const myName = document.getElementById("myMarioName").value.trim();
   if (!myName) {
-    document.getElementById("myPlayerOutput").textContent = "Please enter a player name.";
+    document.getElementById("myMarioOutput").textContent = "Please enter a player name.";
     return;
   }
-  myPlayer.name = myName;
+  myMario.name = myName;
   myRenderPlayer();
 }
 
 function myCollectPoint() {
-  myPlayer.collectPoint();
+  myMario.collectPoint();
   myRenderPlayer();
 }
 
 function myResetPlayer() {
-  myPlayer.name = "Aarav";
-  myPlayer.points = 0;
-  document.getElementById("myPlayerName").value = myPlayer.name;
+  myMario.name = "Aarav";
+  myMario.points = 0;
+  document.getElementById("myMarioName").value = myMario.name;
   myRenderPlayer();
 }
     </script>

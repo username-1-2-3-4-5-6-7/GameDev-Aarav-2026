@@ -1,0 +1,307 @@
+<body
+  id="myBody"
+  style="background-repeat: repeat; background-size: 25%; image-rendering: pixelated"
+  background="assets/myBackground01.png"
+  onkeydown="
+    {
+      document.getElementById('myText01').textContent = `You just pressed: ${event.key.toUpperCase()}`;
+
+      if (event.key == 'w') {
+        myMoveUp();
+		return;
+      }
+
+      if (event.key == 'a') {
+        myMoveLeft();
+		return;
+      }
+
+      if (event.key == 's') {
+        myMoveDown();
+		return;
+      }
+
+      if (event.key == 'd') {
+        myMoveRight();
+		return;
+      }
+
+	  document.getElementById('myText01').textContent = `You just pressed: ${event.key.toUpperCase()}, which is invalid`;
+    }
+  "
+>
+  <h1 align="center"><font color="red">T2A24 - Maze - Aarav</font></h1>
+
+  <span id="myText01" style="color: white">Currently holding: N/A</span>
+
+  </br></br>
+
+  <script>
+    function myMoveLeft() {
+      const mySteve = document.getElementById("mySteve");
+      const left = parseInt(mySteve.style.left);
+
+      if (left - 16 < 48) {
+        return;
+      }
+
+      mySteve.style.left = left - 16 + "px";
+      myCheckHit();
+    }
+
+    function myMoveRight() {
+      const mySteve = document.getElementById("mySteve");
+      const left = parseInt(mySteve.style.left);
+
+      if (left + 16 + 52 > 1072) {
+        return;
+      }
+
+      mySteve.style.left = left + 16 + "px";
+      myCheckHit();
+    }
+
+    function myMoveUp() {
+      const mySteve = document.getElementById("mySteve");
+      const top = parseInt(mySteve.style.top);
+
+      if (top - 16 < 96) {
+        return;
+      }
+
+      mySteve.style.top = top - 16 + "px";
+      myCheckHit();
+    }
+
+    function myMoveDown() {
+      const mySteve = document.getElementById("mySteve");
+      const top = parseInt(mySteve.style.top);
+
+      if (top + 16 + 88 > 736) {
+        return;
+      }
+
+      mySteve.style.top = top + 16 + "px";
+      myCheckHit();
+    }
+  </script>
+
+  <input type="button" value="Left" onclick="myMoveLeft()" />
+
+  <input type="button" value="Right" onclick="myMoveRight()" />
+
+  <input type="button" value="Up" onclick="myMoveUp()" />
+
+  <input type="button" value="Down" onclick="myMoveDown()" />
+
+  </br></br></br>
+
+  <div
+    id="myCanvas"
+    style="
+      position: relative;
+      width: 1072px;
+      height: 736px;
+      margin-top: -96px;
+      pointer-events: none;
+    "
+  >
+    <script>
+      const myWall = "assets/myWall.png";
+      const myBackgroundTile = "assets/myBackgroundTile.png";
+
+      const myCanvas = document.getElementById("myCanvas");
+
+      // TO-DO: Handle the trophy?
+      const myCollidableObjects = [
+        { src: myWall, left: 48, top: 96 },
+        { src: myWall, left: 176, top: 96 },
+        { src: myWall, left: 304, top: 96 },
+        { src: myWall, left: 432, top: 96 },
+        { src: myWall, left: 560, top: 96 },
+        { src: myWall, left: 688, top: 96 },
+        { src: myWall, left: 816, top: 96 },
+        { src: myWall, left: 944, top: 96 },
+        { src: myWall, left: 48, top: 224 },
+        { src: myWall, left: 432, top: 224 },
+        { src: myWall, left: 560, top: 224 },
+        { src: myWall, left: 688, top: 224 },
+        { src: myWall, left: 816, top: 224 },
+        { src: myWall, left: 944, top: 224 },
+        { src: myWall, left: 48, top: 352 },
+        { src: myWall, left: 560, top: 352 },
+        { src: myWall, left: 816, top: 352 },
+        { src: myWall, left: 944, top: 352 },
+        { src: myWall, left: 48, top: 480 },
+        { src: myWall, left: 816, top: 480 },
+        { src: myWall, left: 944, top: 480 },
+        { src: myWall, left: 48, top: 608 },
+        { src: myWall, left: 176, top: 608 },
+        { src: myWall, left: 304, top: 608 },
+        { src: myWall, left: 432, top: 608 },
+        { src: myWall, left: 560, top: 608 },
+        { src: myWall, left: 688, top: 608 },
+        { src: myWall, left: 816, top: 608 },
+        { src: myWall, left: 944, top: 608 },
+      ];
+
+      const myBackgroundTiles = [
+        { src: myBackgroundTile, left: 176, top: 224 },
+        { src: myBackgroundTile, left: 304, top: 224 },
+        { src: myBackgroundTile, left: 176, top: 352 },
+        { src: myBackgroundTile, left: 304, top: 352 },
+        { src: myBackgroundTile, left: 432, top: 352 },
+        { src: myBackgroundTile, left: 688, top: 352 },
+        { src: myBackgroundTile, left: 176, top: 480 },
+        { src: myBackgroundTile, left: 304, top: 480 },
+        { src: myBackgroundTile, left: 432, top: 480 },
+        { src: myBackgroundTile, left: 560, top: 480 },
+        { src: myBackgroundTile, left: 688, top: 480 },
+      ];
+
+      for (const [i, myCollidableObject] of myCollidableObjects.entries()) {
+        const img = document.createElement("img");
+
+        img.id = "myCollidableObject" + i;
+        img.src = myCollidableObject.src;
+
+        img.style.position = "absolute";
+        img.style.width = "128px";
+        img.style.height = "128px";
+        img.style.left = myCollidableObject.left + "px";
+        img.style.top = myCollidableObject.top + "px";
+        img.style.imageRendering = "pixelated";
+
+        myCanvas.appendChild(img);
+      }
+
+      for (const [i, myBackgroundTile] of myBackgroundTiles.entries()) {
+        const tile = document.createElement("div");
+
+        tile.id = "myBackgroundTile" + i;
+
+        tile.style.position = "absolute";
+        tile.style.width = "128px";
+        tile.style.height = "128px";
+        tile.style.left = myBackgroundTile.left + "px";
+        tile.style.top = myBackgroundTile.top + "px";
+
+        // Necessary for the shadow:
+
+        tile.style.backgroundImage = `url('${myBackgroundTile.src}')`;
+        tile.style.backgroundSize = "100% 100%";
+
+        tile.style.imageRendering = "pixelated";
+
+        // Taken from StackOverflow:
+
+        const shadows = [];
+
+        for (const wall of myCollidableObjects) {
+          const dx = wall.left - myBackgroundTile.left;
+          const dy = wall.top - myBackgroundTile.top;
+
+          if (dx === -128 && dy === 0) {
+            shadows.push("inset 16px 0 16px -8px rgba(0, 0, 0, 0.5)");
+          }
+
+          if (dx === 128 && dy === 0) {
+            shadows.push("inset -16px 0 16px -8px rgba(0, 0, 0, 0.5)");
+          }
+
+          if (dx === 0 && dy === -128) {
+            shadows.push("inset 0 16px 16px -8px rgba(0, 0, 0, 0.5)");
+          }
+
+          if (dx === 0 && dy === 128) {
+            shadows.push("inset 0 -16px 16px -8px rgba(0, 0, 0, 0.5)");
+          }
+        }
+
+        tile.style.boxShadow = shadows.join(", ");
+
+        myCanvas.appendChild(tile);
+      }
+
+      function myHitOther(my1, my2) {
+        const myStyle1 = document.getElementById(my1).style;
+        const myStyle2 = document.getElementById(my2).style;
+
+        const myLeft1 = parseInt(myStyle1.left);
+        const myRight1 = myLeft1 + parseInt(myStyle1.width);
+        const myTop1 = parseInt(myStyle1.top);
+        const myBottom1 = myTop1 + parseInt(myStyle1.height);
+
+        const myLeft2 = parseInt(myStyle2.left);
+        const myRight2 = myLeft2 + parseInt(myStyle2.width);
+        const myTop2 = parseInt(myStyle2.top);
+        const myBottom2 = myTop2 + parseInt(myStyle2.height);
+
+        return (
+          myRight1 > myLeft2 &&
+          myBottom1 > myTop2 &&
+          myLeft1 < myRight2 &&
+          myTop1 < myBottom2
+        );
+      }
+
+      function myReset() {
+        document.getElementById("mySteve").style.left = "208px";
+        document.getElementById("mySteve").style.top = "256px";
+      }
+
+      function myCheckHit() {
+        for (let i = 0; i < myCollidableObjects.length; i++) {
+          if (myHitOther("mySteve", `myCollidableObject${i}`)) {
+            alert(`You lose, 'myCollidableObjects${i}' was hit!`);
+            myReset();
+          }
+        }
+
+        if (myHitOther("mySteve", "myTrophy")) {
+          alert("You Win!");
+          location = "t2a25-wasd-score-fred.html";
+        }
+      }
+
+      let myClock;
+
+      clearInterval(myClock);
+
+      let myGlobalX = 0;
+      let myTargetX = 0;
+
+      myClock = setInterval(function () {
+        myTargetX -= 10;
+        myGlobalX += myTargetX - myGlobalX;
+        document.getElementById("myBody").style.backgroundPosition =
+          myGlobalX + "px 0px";
+      }, 1000 / 60);
+    </script>
+
+    <img
+      id="mySteve"
+      src="assets/mySteve.png"
+      style="
+        position: absolute;
+        width: 52px;
+        height: 88px;
+        left: 208px;
+        top: 256px;
+        image-rendering: pixelated;
+      "
+    />
+    <img
+      id="myTrophy"
+      src="assets/myTrophy.png"
+      style="
+        position: absolute;
+        width: 128px;
+        height: 128px;
+        left: 688px;
+        top: 352px;
+        image-rendering: pixelated;
+      "
+    />
+  </div>
+</body>
